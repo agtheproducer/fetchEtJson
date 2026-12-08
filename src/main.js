@@ -58,5 +58,25 @@ async function loadPlanets(button) {
 
     button.disabled = false;
 }
+// ---------- PART 5: theme (light / dark) ----------
+
+// Apply a theme: sets data-theme on <body> (the CSS does the rest) and saves it
+function applyTheme(theme) {
+    document.body.dataset.theme = theme;             // <body data-theme="dark"> or "light"
+    localStorage.setItem('theme', theme);            // remember it for the next visit
+}
+
+// Switch to the opposite of the current theme
+function toggleTheme() {
+    const current = document.body.dataset.theme;
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+// On page load: use the saved theme, or "light" the first time
+applyTheme(localStorage.getItem('theme') ?? 'light');
+
+// Connect the 🌙/☀️ button
+dom.on('#theme-toggle', 'click', toggleTheme);
+
 const planetUrlsByMovie = new Map();
 init();                                                       // run init. Without this line, nothing happens
